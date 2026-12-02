@@ -1,0 +1,87 @@
+<main class="page">
+  <header class="head">
+    <h1>Hourly production</h1>
+    <p class="sub">Injection moulding machines IMM-01 to IMM-03</p>
+  </header>
+
+  <section class="panel" aria-label="Choose machine and date">
+    <form class="filters" [formGroup]="filterForm" (ngSubmit)="load()">
+      <label>Machine
+        <select formControlName="machineId" (change)="load()">
+          <option *ngFor="let m of machines" [value]="m">{{ m }}</option>
+        </select>
+      </label>
+      <label>Shift date
+        <input type="date" formControlName="date" (change)="load()">
+      </label>
+      <button type="button" class="primary" (click)="openAdd()">Add entry</button>
+    </form>
+  </section>
+
+  <div *ngIf="errorMessage" class="banner error" role="alert">{{ errorMessage }}</div>
+  <div *ngIf="successMessage" class="banner ok" role="status">{{ successMessage }}</div>
+
+  <section class="panel" *ngIf="formOpen" aria-label="Entry form">
+    <h2>{{ editing ? 'Edit entry' : 'Add entry' }} for {{ machineId }} on {{ date }}</h2>
+    <form class="entry-form" [formGroup]="entryForm" (ngSubmit)="save()">
+      <label>Hour (0 to 23)
+        <input type="number" formControlName="hour" min="0" max="23">
+        <small class="field-error" *ngIf="entryForm.get('hour')!.touched && entryForm.get('hour')!.invalid">
+          Enter an hour from 0 to 23.
+        </small>
+      </label>
+      <label>Produced quantity
+        <input type="number" formControlName="producedQty" min="0">
+        <small class="field-error" *ngIf="entryForm.get('producedQty')!.touched && entryForm.get('producedQty')!.invalid">
+          Enter 0 or more.
+        </small>
+      </label>
+      <label>Rejected quantity
+        <input type="number" formControlName="rejectedQty" min="0">
+        <small class="field-error" *ngIf="entryForm.get('rejectedQty')!.touched && entryForm.get('rejectedQty')!.invalid">
+          Enter 0 or more.
+        </small>
+      </label>
+      <div class="actions">
+        <button type="submit" class="primary">{{ editing ? 'Save changes' : 'Add entry' }}</button>
+        <button type="button" (click)="cancel()">Cancel</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel table-wrap" aria-label="Entries">
+    <p *ngIf="loading" class="empty">Loading entries...</p>
+    <p *ngIf="!loading && entries.length === 0" class="empty">
+      No entries for {{ machineId }} on {{ date }}. Use Add entry to record the first hour.
+    </p>
+    <table *ngIf="!loading && entries.length > 0">
+      <thead>
+        <tr>
+          <th>Hour</th><th class="num">Produced</th><th class="num">Rejected</th>
+          <th class="num">Good</th><th><span class="sr">Actions</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let e of entries">
+          <td>{{ e.hour }}:00</td>
+          <td class="num">{{ e.producedQty }}</td>
+          <td class="num">{{ e.rejectedQty }}</td>
+          <td class="num">{{ e.producedQty - e.rejectedQty }}</td>
+          <td class="row-actions">
+            <button type="button" (click)="openEdit(e)">Edit</button>
+            <button type="button" class="danger" (click)="remove(e)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td>Total</td>
+          <td class="num">{{ totalProduced }}</td>
+          <td class="num">{{ totalRejected }}</td>
+          <td class="num">{{ totalProduced - totalRejected }}</td>
+          <td></td>
+        </tr>
+      </tfoot>
+    </table>
+  </section>
+</main>

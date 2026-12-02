@@ -1,0 +1,107 @@
+{
+  "ModelName": "ProductionTracker",
+  "ModelMetadata": {
+    "Author": "",
+    "DateCreated": "Dec 03, 2026, 01:30 AM",
+    "DateLastModified": "Dec 03, 2026, 01:30 AM",
+    "Description": "Hourly production entries for machines IMM-01 to IMM-03",
+    "AWSService": "Amazon DynamoDB",
+    "Version": "3.0"
+  },
+  "DataModel": [
+    {
+      "TableName": "Entries",
+      "KeyAttributes": {
+        "PartitionKey": {
+          "AttributeName": "machineId",
+          "AttributeType": "S"
+        },
+        "SortKey": {
+          "AttributeName": "shiftDateHour",
+          "AttributeType": "S"
+        }
+      },
+      "NonKeyAttributes": [
+        { "AttributeName": "entryId", "AttributeType": "S" },
+        { "AttributeName": "shiftDate", "AttributeType": "S" },
+        { "AttributeName": "hour", "AttributeType": "N" },
+        { "AttributeName": "producedQty", "AttributeType": "N" },
+        { "AttributeName": "rejectedQty", "AttributeType": "N" }
+      ],
+      "TableData": [
+        {
+          "machineId": { "S": "IMM-01" },
+          "shiftDateHour": { "S": "2026-12-01#08" },
+          "entryId": { "S": "a1b2c3d4-0001-4a1b-9c01-000000000001" },
+          "shiftDate": { "S": "2026-12-01" },
+          "hour": { "N": "8" },
+          "producedQty": { "N": "480" },
+          "rejectedQty": { "N": "10" }
+        },
+        {
+          "machineId": { "S": "IMM-01" },
+          "shiftDateHour": { "S": "2026-12-01#10" },
+          "entryId": { "S": "a1b2c3d4-0002-4a1b-9c01-000000000002" },
+          "shiftDate": { "S": "2026-12-01" },
+          "hour": { "N": "10" },
+          "producedQty": { "N": "500" },
+          "rejectedQty": { "N": "12" }
+        },
+        {
+          "machineId": { "S": "IMM-01" },
+          "shiftDateHour": { "S": "2026-12-02#09" },
+          "entryId": { "S": "a1b2c3d4-0003-4a1b-9c01-000000000003" },
+          "shiftDate": { "S": "2026-12-02" },
+          "hour": { "N": "9" },
+          "producedQty": { "N": "450" },
+          "rejectedQty": { "N": "8" }
+        },
+        {
+          "machineId": { "S": "IMM-02" },
+          "shiftDateHour": { "S": "2026-12-01#08" },
+          "entryId": { "S": "a1b2c3d4-0004-4a1b-9c01-000000000004" },
+          "shiftDate": { "S": "2026-12-01" },
+          "hour": { "N": "8" },
+          "producedQty": { "N": "300" },
+          "rejectedQty": { "N": "5" }
+        },
+        {
+          "machineId": { "S": "IMM-02" },
+          "shiftDateHour": { "S": "2026-12-01#09" },
+          "entryId": { "S": "a1b2c3d4-0005-4a1b-9c01-000000000005" },
+          "shiftDate": { "S": "2026-12-01" },
+          "hour": { "N": "9" },
+          "producedQty": { "N": "320" },
+          "rejectedQty": { "N": "7" }
+        },
+        {
+          "machineId": { "S": "IMM-03" },
+          "shiftDateHour": { "S": "2026-12-02#14" },
+          "entryId": { "S": "a1b2c3d4-0006-4a1b-9c01-000000000006" },
+          "shiftDate": { "S": "2026-12-02" },
+          "hour": { "N": "14" },
+          "producedQty": { "N": "610" },
+          "rejectedQty": { "N": "20" }
+        }
+      ],
+      "GlobalSecondaryIndexes": [
+        {
+          "IndexName": "entryId-index",
+          "KeyAttributes": {
+            "PartitionKey": {
+              "AttributeName": "entryId",
+              "AttributeType": "S"
+            }
+          },
+          "Projection": {
+            "ProjectionType": "ALL"
+          }
+        }
+      ],
+      "DataAccess": {
+        "MySql": {}
+      },
+      "BillingMode": "PAY_PER_REQUEST"
+    }
+  ]
+}
