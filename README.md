@@ -7,7 +7,7 @@ Angular 11 screen -> local HTTP server -> Java Lambda handler -> DynamoDB (local
 
 ### Software needed
 - Java 17 (11 also works if you change the two version lines in `backend/pom.xml`) and Maven 3.8+
-- Node.js 14 (Angular 11 is old; on Node 17+ run `export NODE_OPTIONS=--openssl-legacy-provider` first)
+- Node.js 14 (Angular 11 is old; on Node 17+ run `export NODE_OPTIONS=--openssl-legacy-provider` (bash) or `$env:NODE_OPTIONS="--openssl-legacy-provider"` first)
 - NoSQL Workbench for DynamoDB (it ships DynamoDB local)
 
 ### Steps
@@ -69,7 +69,16 @@ Deploy to AWS later: `mvn package` builds a fat jar. Create a Lambda with handle
 
 ## How you used AI
 
-> TODO (write this yourself before submitting): which tools you used, 2 or 3 real prompts, and one place where you changed or rejected the AI's answer and why.
+**Tool:** Claude (chat assistant), used to walk through running, testing and packaging the project.
+
+**Prompts (roughly):**
+1. "Run me through everything from step one, each step and each process", to start DynamoDB local, run the API, test it with curl and start the Angular app.
+2. "I can't add entryId to the GSI partition key", while recreating the Entries table and entryId-index in NoSQL Workbench.
+3. "Where do I find the export option?", to save the model JSON into db/.
+
+**One place I changed the AI's answer:** I was told to add the entryId attribute in Workbench's attribute definitions and then pick it as the GSI partition key. The form kept refusing and reset my table, so I did not keep fighting it. Instead I imported a ready-made model JSON containing the same Entries table, the entryId-index GSI and sample items, and kept that file as db/entriesmodel.json. I also found that Workbench's Commit fails with ResourceInUseException because the API's TableSetup had already created the table, so I kept the table created by TableSetup and documented the message.
+
+**One AI suggestion that turned out wrong:** I was told an empty Produced quantity field might not be validated. I tested it, and it was only Angular showing the message after the field is touched, so no code change was needed.
 
 ## Not finished
 
